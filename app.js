@@ -2,7 +2,7 @@
   "use strict";
 
   const $ = id => document.getElementById(id);
-  const letras = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+  const alphabet = [..."ABCÇDEFGHIJKLMNOPQRSTUVWXYZ"];
   const TEMAS = Object.keys(CATEGORIAS);
   const estado = {
     modo: "desafio", tema: "Geral", atual: null, quadros: [], posicao: 0,
@@ -10,20 +10,21 @@
     timer: null, sacos: {}, ultimo: {}, respostaMostrada: false
   };
 
-  function normalizar(texto) {
-    return String(texto).normalize("NFD")
+  function normalizeForSpelling(text) {
+    return String(text).normalize("NFD").toUpperCase()
+      .replace(/C\u0327/g, "Ç")
       .replace(/[\u0300-\u036f]/g, "")
-      .toUpperCase().replace(/[-–—]/g, " ")
-      .replace(/[^A-Z ]/g, "")
+      .replace(/[-–—]/g, " ")
+      .replace(/[^A-ZÇ ]/g, "")
       .replace(/\s+/g, " ").trim();
   }
 
-  function comparavel(texto) {
-    return normalizar(texto).replace(/ /g, "");
+  function normalizeForComparison(text) {
+    return normalizeForSpelling(text).replace(/Ç/g, "C").replace(/ /g, "");
   }
 
   function criarQuadros(texto) {
-    const textoNormal = normalizar(texto);
+    const textoNormal = normalizeForSpelling(texto);
     const quadros = [];
     for (let i = 0; i < textoNormal.length; i++) {
       if (textoNormal[i] !== " ") {
@@ -87,7 +88,7 @@
     estado.visivel = true;
     estado.concluido = false;
     const letra = estado.quadros[indice].letra;
-    $("imagem-letra").src = `imagens/${letra}.jpg`;
+    $("imagem-letra").src = `imagens/${encodeURIComponent(letra)}.jpg`;
     $("imagem-letra").alt = estado.modo === "livre" ? `Letra ${letra} do alfabeto manual de Libras` : "Letra do alfabeto manual de Libras";
     $("imagem-letra").hidden = false;
     $("letras-placeholder").hidden = true;
@@ -186,11 +187,11 @@
   function conferir() {
     if (!estado.atual) return;
     const tentativa = $("palpite").value.trim();
-    if (!comparavel(tentativa)) {
+    if (!normalizeForComparison(tentativa)) {
       $("retorno").textContent = "Digite uma palavra para conferir.";
       return;
     }
-    if (comparavel(tentativa) === comparavel(estado.atual.palavra)) {
+    if (normalizeForComparison(tentativa) === normalizeForComparison(estado.atual.palavra)) {
       encerrarResposta(true);
       return;
     }
@@ -286,13 +287,13 @@
 
   function mostrarLivre() {
     const valor = $("texto-livre").value.trim();
-    const normalizada = normalizar(valor);
+    const normalizada = normalizeForSpelling(valor);
     if (!normalizada) {
-      $("status-reproducao").textContent = "Digite uma palavra usando letras de A a Z.";
+      $("status-reproducao").textContent = "Digite uma palavra usando letras de A a Z ou Ç.";
       $("texto-livre").focus();
       return;
     }
-    const encontrado = Object.values(CATEGORIAS).flat().find(item => comparavel(item.palavra) === comparavel(valor));
+    const encontrado = Object.values(CATEGORIAS).flat().find(item => normalizeForComparison(item.palavra) === normalizeForComparison(valor));
     prepararPalavra({ palavra: valor, definicao: encontrado?.definicao ?? "" });
     scrollToExercise();
     reproduzir();
@@ -318,13 +319,13 @@
 
   function montarAlfabeto() {
     const caixa = $("grade-alfabeto");
-    for (const letra of letras) {
+    for (const letra of alphabet) {
       const botao = document.createElement("button");
       botao.type = "button";
       botao.className = "letter-tile";
       botao.title = "Mostrar letra " + letra;
       const img = document.createElement("img");
-      img.src = `imagens/${letra}.jpg`;
+      img.src = `imagens/${encodeURIComponent(letra)}.jpg`;
       img.alt = "Configuração da letra " + letra;
       img.loading = "lazy";
       const texto = document.createElement("span");

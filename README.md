@@ -29,9 +29,9 @@ Na aba **Soletração livre**, digite uma palavra ou nome de até 45 caracteres 
 - **Pausar/Continuar:** interrompe e retoma a sequência.
 - **Repetir:** reproduz a sequência desde o início.
 - **Próxima letra:** permite acompanhar a soletração manualmente.
-- **Consultar o alfabeto manual:** abre a galeria de A a Z; selecionar uma letra a exibe no modo livre.
+- **Consultar o alfabeto manual:** abre a galeria de A a Z, incluindo Ç após C; selecionar uma letra a exibe no modo livre.
 
-Acentos são removidos para a exibição das letras, incluindo a conversão de `ç` em `C`. Espaços e hífens separam palavras com uma pausa adicional na reprodução. A conferência de respostas ignora maiúsculas, minúsculas, acentos, espaços e hífens.
+Acentos como os de `á`, `ê` e `ã` são removidos para a exibição das letras. O `Ç` é preservado e usa sua própria imagem: por exemplo, `coração` é soletrado como `CORAÇAO`. Isso vale para o catálogo e para qualquer palavra digitada no modo livre. Espaços e hífens separam palavras com uma pausa adicional na reprodução. A conferência de respostas continua ignorando maiúsculas, minúsculas, acentos, espaços e hífens, e aceita `c` no lugar de `ç`.
 
 ## Executar localmente
 
@@ -60,7 +60,7 @@ Acesse <http://127.0.0.1:8000> e use `Ctrl+C` para encerrar o servidor. Depois d
 | `estilo.css` | Estilos e adaptação do layout a diferentes tamanhos de tela. |
 | `dados.js` | Catálogo de temas, palavras e definições. |
 | `app.js` | Sorteio, reprodução das letras, modos de uso e conferência das respostas. |
-| `imagens/` | As 26 fotografias do alfabeto manual, de `A.jpg` a `Z.jpg`. |
+| `imagens/` | As 27 imagens do alfabeto manual, de `A.jpg` a `Z.jpg`, incluindo `Ç.jpg`. |
 | `.github/workflows/pages.yml` | Publicação automática no GitHub Pages. |
 | `LICENSE` | Texto da licença GPL-3.0. |
 
